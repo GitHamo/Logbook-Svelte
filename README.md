@@ -17,19 +17,34 @@ Logbook Frontend is a web application built using Svelte, a lightweight JavaScri
 
 ### Prerequisites
 
--   Node.js (version 14 or higher)
--   npm (version 6 or higher)
--   Svelte (version 3 or higher)
+-   Node.js 22.19 or higher (required by Wrangler)
+-   npm
 
 ### Installation
 
 1.  Install dependencies:  `npm install`
-3.  Start the development server:  `npm run dev` or `npm run dev -- --open` # or start the server and open the app in a new browser tab
+2.  Start the development server:  `npm run dev` or `npm run dev -- --open` # or start the server and open the app in a new browser tab
 
-### Building and Deploying
+### Building and Deploying (Cloudflare Workers)
 
-1.  Build the production version:  `npm run build`
-2.  Deploy to your preferred hosting platform (e.g. Vercel, Netlify, GitHub Pages)
+The app is built with `@sveltejs/adapter-cloudflare` and deployed as a Cloudflare Worker with static assets. Worker settings live in `wrangler.jsonc`.
+
+1.  Log in to Cloudflare once:  `npx wrangler login`
+2.  Set the environment variables (see below) in `wrangler.jsonc` under `vars`, or in the Cloudflare dashboard.
+3.  Build and deploy:  `npm run deploy` (runs `vite build && wrangler deploy`)
+
+To run the production build locally in the Workers runtime:  `npm run preview`
+
+#### Environment variables
+
+Both are read at runtime through `$env/dynamic/public`, so they are Worker variables, not build-time values.
+
+| Variable | Purpose |
+| --- | --- |
+| `PUBLIC_APP_URL` | Public URL of this app. Used as an allowed origin for the `/api/*` routes. |
+| `PUBLIC_APP_RESOURCES_API_URL` | Base URL of the Logbook API. Falls back to `http://localhost:8000` when unset. |
+
+For local development, put them in a `.env` file. For `npm run preview` (wrangler dev), put overrides in `.dev.vars`.
 
 ## Project Structure
 
