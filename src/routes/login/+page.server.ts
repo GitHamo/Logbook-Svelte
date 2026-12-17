@@ -1,3 +1,4 @@
+import { dev } from '$app/environment';
 import { APP_CONSTANTS } from '$lib';
 import { login } from '$lib/api/auth';
 import { fail } from '@sveltejs/kit';
@@ -22,7 +23,7 @@ export const actions = {
             event.cookies.set(APP_CONSTANTS.COOKIES.AUTH.COOKIE_NAME, JSON.stringify(token), {
                 path: '/',
                 httpOnly: true,
-                secure: process.env.NODE_ENV === 'production',
+                secure: !dev,
                 sameSite: 'strict',
                 maxAge: APP_CONSTANTS.COOKIES.AUTH.COOKIE_EXPIRY
             });
