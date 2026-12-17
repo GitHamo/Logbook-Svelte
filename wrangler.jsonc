@@ -16,6 +16,6 @@
 	// Variables set only in the Cloudflare dashboard are removed on `wrangler deploy` unless "keep_vars" is true.
 	"vars": {
 		"PUBLIC_APP_URL": "https://logbook.ahmedhamouda.com",
-		"PUBLIC_APP_RESOURCES_API_URL": ""
+		"PUBLIC_APP_RESOURCES_API_URL": "https://logbook-api.ahmedhamouda.com"
 	}
 }
