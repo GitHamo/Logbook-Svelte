@@ -33,6 +33,8 @@ The app is built with `@sveltejs/adapter-cloudflare` and deployed as a Cloudflar
 2.  Set the environment variables (see below) in `wrangler.jsonc` under `vars`, or in the Cloudflare dashboard.
 3.  Build and deploy:  `npm run deploy` (runs `vite build && wrangler deploy`)
 
+To deploy automatically on every push, connect the repo in the Cloudflare dashboard (Workers Builds) with build command `npm run build` and deploy command `npx wrangler deploy`. The Worker name must match `name` in `wrangler.jsonc`.
+
 To run the production build locally in the Workers runtime:  `npm run preview`
 
 #### Environment variables
