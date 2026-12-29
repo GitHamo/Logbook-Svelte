@@ -1,0 +1,24 @@
+# Routines config for this repository. Only write what differs from the kit's defaults.yml.
+# Full list of keys and defaults: https://github.com/GitHamo/repo-routines/blob/v4/defaults.yml
+
+base_branch: main
+runner: home-cloud        # my own server; this repository is closed to outside pull requests, issues and comments
+protected_branches: [main]
+
+runtime:
+  node: "22"
+
+commands:
+  install: npm ci
+  test: npm run build     # what CI checks; `npm run check` still fails on main
+  build: npm run build
+
+# Labels this repository already uses. The label sync creates the others.
+labels:
+  type_bug: bug
+  type_feature: enhancement
+
+docs: [README.md]
+
+cleaner:
+  delete: false           # report only
