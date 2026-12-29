@@ -1,0 +1,24 @@
+# Routines config for this repository. Only write what differs from the kit's defaults.yml.
+# Full list of keys and defaults: https://github.com/GitHamo/repo-routines/blob/feature/v4-software-factory/defaults.yml
+
+base_branch: main
+runner: ""                # GitHub's machines; a public repository must never use a self-hosted runner
+protected_branches: [main]
+
+runtime:
+  node: "22"
+
+commands:
+  install: npm ci
+  test: npm run build     # what CI checks; `npm run check` still fails on main
+  build: npm run build
+
+# Labels this repository already uses. The label sync creates the others.
+labels:
+  type_bug: bug
+  type_feature: enhancement
+
+docs: [README.md]
+
+cleaner:
+  delete: false           # report only
