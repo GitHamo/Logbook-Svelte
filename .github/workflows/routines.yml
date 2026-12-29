@@ -106,13 +106,12 @@ jobs:
     concurrency:
       group: routines-${{ github.repository }}   # one routine at a time per repo
       cancel-in-progress: false
-    uses: GitHamo/repo-routines/.github/workflows/run-role.yml@feature/v4-software-factory
+    uses: GitHamo/repo-routines/.github/workflows/run-role.yml@v4
     with:
       role: ${{ needs.pick.outputs.role }}
       number: ${{ inputs.number }}
       runs_on: ${{ needs.pick.outputs.runs_on }}
       kit_repository: GitHamo/repo-routines
-      kit_version: feature/v4-software-factory   # the same as in uses:; v4 after the release
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       ROUTINES_GH_TOKEN: ${{ secrets.ROUTINES_GH_TOKEN }}
