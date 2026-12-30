@@ -10,7 +10,13 @@ runtime:
 
 commands:
   install: npm ci
-  test: npm run build     # CI runs `npm test`; use it here once the runner has Chromium
+  # The runner's own browsers are read-only and belong to its own version of Playwright. So get the one that this
+  # project's version needs, in a folder that stays between runs, and tell the later steps (GITHUB_ENV) where it is.
+  prepare: >-
+    export PLAYWRIGHT_BROWSERS_PATH="$HOME/.cache/ms-playwright" &&
+    echo "PLAYWRIGHT_BROWSERS_PATH=$PLAYWRIGHT_BROWSERS_PATH" >> "$GITHUB_ENV" &&
+    npx playwright install --only-shell chromium
+  test: npm test          # what CI runs; builds the app first
   build: npm run build
   audit: npm audit
   # static: npm run check   # set this once it passes on main (#43); until then every implementer would trip over old errors
