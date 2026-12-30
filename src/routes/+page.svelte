@@ -3,6 +3,7 @@
 	import Averages from '$lib/components/Averages.svelte';
 	import BooksDropdown from '$lib/components/BooksDropdown.svelte';
 	import Calendar from '$lib/components/Calendar.svelte';
+	import LogbookStats from '$lib/components/Dashboard/LogbookStats.svelte';
 	import LogbookLogger from '$lib/components/Logger.svelte';
 	import { preloaderStore } from '$lib/stores/preloader.js';
 	import type { Book } from '$lib/types';
@@ -10,10 +11,27 @@
 	import { onMount } from 'svelte';
 	import { writable } from 'svelte/store';
 
+	type ActivityStreak = {
+		from: string;
+		to: string;
+		length: number;
+	};
+
+	type ActivityDay = {
+		day: string;
+		value: number | boolean;
+	};
+
 	interface BookData {
 		averages: number[];
 		activity: Record<string, number | boolean>;
 		activityCalendar: Calendars.YearlyCalendar[];
+		highest: ActivityDay;
+		lowest: ActivityDay;
+		streaks: {
+			active: ActivityStreak;
+			inactive: ActivityStreak;
+		};
 	}
 
 	// Constants
@@ -33,6 +51,26 @@
 		averages: [],
 		activity: {},
 		activityCalendar: [],
+		highest: {
+			day: '',
+			value: 0,
+		},
+		lowest: {
+			value: 0,
+			day: '',
+		},
+		streaks: {
+			active: {
+				from: '',
+				to: '',
+				length: 0,
+			},
+			inactive: {
+				from: '',
+				to: '',
+				length: 0
+			},
+		},
 	});
 	let isLoading = $derived($preloaderStore.ongoing || false);
 	let today = $state(moment());
@@ -129,7 +167,7 @@
 		try {
 			const response = await fetch(API_ENDPOINTS.logs(currentBookId));
 
-			if (!response.ok) throw new Error('Failed to load logbook data');
+			if (!response.ok) throw new Error('Failed to load logbook data: ' + response.statusText);
 
 			const data = await response.json();
 			// Only update if the response is for the current book
@@ -137,7 +175,7 @@
 				currentBookData = data as BookData;
 			}
 		} catch (error) {
-			handleError(error as Error, 'fetching book data');
+			handleError(error as Error, 'fetching book data: ' + error);
 		}
 	}
 
@@ -151,7 +189,7 @@
 		try {
 			preloaderStore.start();
 			const response = await fetch(API_ENDPOINTS.logEntry(currentBookId, day));
-			if (!response.ok) throw new Error('Failed to load logbook entry');
+			if (!response.ok) throw new Error('Failed to load logbook entry: ' + response.statusText);
 
 			const entryValue = (await response.json()) as LogEntry;
 			// Only update if this is still the latest request for this book and day
@@ -246,29 +284,68 @@
 							/>
 						</div>
 					</div>
+
+
 					<div class={'w-full col-span-2 p-2'}>
+						<LogbookStats
+							averages={currentBookData.averages}
+							highest={currentBookData.highest}
+							lowest={currentBookData.lowest}
+							activeStreak={currentBookData.streaks.active}
+							inactiveStreak={currentBookData.streaks.inactive}
+						/>
+					</div>
+
+					<div class={'w-full col-span-2 p-2'}>
+
 						<div class={'stats grid h-full grid-cols-1 md:grid-cols-4 rounded-lg bg-white p-6'}>
+
+
+
+
+
 							<div class="flex flex-col items-center">
 								<dd class="text-[11px] text-gray-500 uppercase dark:text-gray-400">
-									Longest Streak
+									Active Streak
 								</dd>
-								<dt class="mb-2 text-3xl font-semibold">123</dt>
+								<dt class="mb-2 text-3xl font-semibold">{currentBookData.streaks.active.length}</dt>
 								<dd class="text-[11px] text-gray-500 uppercase dark:text-gray-400">
-									days
+									{#if currentBookData.streaks.active.from.length > 0}
+									<span class="text-gray-500 dark:text-gray-400">{currentBookData.streaks.active.from}</span>
+									{/if}
+									{#if currentBookData.streaks.active.to.length > 0}
+									<span class="text-gray-500 dark:text-gray-400"> / {currentBookData.streaks.active.to}</span>
+									{/if}
 								</dd>
 							</div>
 							<div class="flex flex-col items-center">
-								<dd class="text-[11px] text-gray-500 uppercase dark:text-gray-400">Highest</dd>
-								<dt class="mb-2 text-3xl font-semibold">123</dt>
 								<dd class="text-[11px] text-gray-500 uppercase dark:text-gray-400">
-									14 Febraury 2023
+									Inactive Streak
+								</dd>
+								<dt class="mb-2 text-3xl font-semibold">{currentBookData.streaks.inactive.length}</dt>
+								<dd class="text-[11px] text-gray-500 uppercase dark:text-gray-400">
+									{#if currentBookData.streaks.inactive.from.length > 0}
+									<span class="text-gray-500 dark:text-gray-400">{currentBookData.streaks.inactive.from}</span>
+									{/if}
+									{#if currentBookData.streaks.inactive.to.length > 0}
+									<span class="text-gray-500 dark:text-gray-400"> / {currentBookData.streaks.inactive.to}</span>
+									{/if}
+								</dd>
+							</div>
+							<div class="flex flex-col items-center">
+								<dd class="text-[11px] text-gray-500 uppercase dark:text-gray-400">
+									Highest
+								</dd>
+								<dt class="mb-2 text-3xl font-semibold">{currentBookData.highest.value}</dt>
+								<dd class="text-[11px] text-gray-500 uppercase dark:text-gray-400">
+									{currentBookData.highest.day}
 								</dd>
 							</div>
 							<div class="flex flex-col items-center">
 								<dd class="text-[11px] text-gray-500 uppercase dark:text-gray-400">Lowest</dd>
-								<dt class="mb-2 text-3xl font-semibold">2</dt>
+								<dt class="mb-2 text-3xl font-semibold">{currentBookData.lowest.value}</dt>
 								<dd class="text-[11px] text-gray-500 uppercase dark:text-gray-400">
-									23 Januaray 2025
+									{currentBookData.lowest.day}
 								</dd>
 							</div>
 

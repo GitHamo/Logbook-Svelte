@@ -6,6 +6,17 @@ function getAuthHeaders(token: string): HeadersInit {
     };
 }
 
+type ActivityDay = {
+    day: string;
+    value: number | boolean;
+};
+
+type ActivityStreak = {
+    from: string;
+    to: string;
+    length: number;
+};
+
 export interface BookStats {
     activity: Array<{
         day: string;
@@ -14,33 +25,19 @@ export interface BookStats {
     }>;
     activityCalendar: Calendars.YearlyCalendar[];
     averages: Array<[string, number, number]>;
+    highest: ActivityDay;
+    lowest: ActivityDay;
+    streaks: {
+        active: ActivityStreak;
+        inactive: ActivityStreak;
+    };
 }
 
 export async function getBookStats(bookId: string, authToken: string): Promise<BookStats> {
     try {
-        const [activity, activityCalendar, averages] = await Promise.all([
-            // Fetch activity
-            ApiClient.get(`/api/log/books/${bookId}/activity`, {
-                headers: getAuthHeaders(authToken)
-            }).then(async (response) => {
-                if (!response.ok) throw new Error('Failed to fetch logbook activity');
-
-                // Handle 204 No Content response
-                if (response.status === 204) {
-                    return [];
-                }
-
-                try {
-                    const data = await response.json();
-                    return data || [];
-                } catch (parseError) {
-                    console.warn('Empty or invalid activity response, using default empty array');
-                    return [];
-                }
-            }),
-
-            // Fetch activity calendar
-            ApiClient.get(`/api/log/books/${bookId}/activity/calendar`, {
+        const [stats] = await Promise.all([
+            // Fetch stats
+            ApiClient.get(`/api/log/books/${bookId}/stats`, {
                 headers: getAuthHeaders(authToken)
             }).then(async (response) => {
                 if (!response.ok) throw new Error('Failed to fetch logbook activity calendar');
@@ -55,36 +52,19 @@ export async function getBookStats(bookId: string, authToken: string): Promise<B
 
                     return data || [];
                 } catch (parseError) {
-                    console.warn('Empty or invalid activity calendar response, using default empty array');
-                    return [];
-                }
-            }),
-
-            // Fetch averages
-            ApiClient.get(`/api/log/books/${bookId}/averages`, {
-                headers: getAuthHeaders(authToken)
-            }).then(async (response) => {
-                if (!response.ok) throw new Error('Failed to fetch logbook averages');
-
-                // Handle 204 No Content response
-                if (response.status === 204) {
-                    return [];
-                }
-
-                try {
-                    const data = await response.json();
-                    return data || [];
-                } catch (parseError) {
-                    console.warn('Empty or invalid averages response, using default empty array');
+                    console.warn('Empty or invalid book stats, using default empty array');
                     return [];
                 }
             }),
         ]);
 
         return {
-            activity,
-            activityCalendar,
-            averages,
+            averages: stats.averages,
+            activity: stats.heatmap,
+            activityCalendar: stats.calendar,
+            streaks: stats.streaks,
+            highest: stats.max,
+            lowest: stats.min
         };
     }
     catch (error) {
