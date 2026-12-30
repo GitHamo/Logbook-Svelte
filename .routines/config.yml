@@ -10,7 +10,7 @@ runtime:
 
 commands:
   install: npm ci
-  test: npm run build     # what CI checks; `npm run check` still fails on main
+  test: npm run build     # CI runs `npm test`; use it here once the runner has Chromium
   build: npm run build
   audit: npm audit
   # static: npm run check   # set this once it passes on main (#43); until then every implementer would trip over old errors

@@ -48,6 +48,13 @@ Both are declared in `src/env.ts` and read at runtime through `$app/env/public`,
 
 For local development, put them in a `.env` file. For `npm run preview` (wrangler dev), put overrides in `.dev.vars`.
 
+### Testing
+
+1.  Install the browser once:  `npx playwright install chromium`
+2.  Run the end-to-end tests:  `npm test`
+
+This builds the app, serves the Worker on port 4173 and a mock of the Logbook API (`e2e/mock-api.ts`) on port 4174. It needs no `.env` file and no running API. The addresses of both are set on the command line, so the tests never use the live addresses in `wrangler.jsonc`. Both ports must be free.
+
 ## Project Structure
 
 -   `src`: Source code for the application
