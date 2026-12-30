@@ -1,11 +1,10 @@
 <script lang="ts">
-    import { enhance } from '$app/forms';
+    import { enhance, type ActionResult } from '$app/forms';
     import { goto } from '$app/navigation';
-    import { APP_CONSTANTS } from '$lib';
-    import Preloader from '$lib/components/Preloader.svelte';
-    import { authStore } from '$lib/stores/auth';
-    import { preloaderStore } from '$lib/stores/preloader';
-    import type { ActionResult } from '@sveltejs/kit';
+    import { APP_CONSTANTS } from '#lib';
+    import Preloader from '#lib/components/Preloader.svelte';
+    import { authStore } from '#lib/stores/auth.ts';
+    import { preloaderStore } from '#lib/stores/preloader.ts';
     import { slide } from 'svelte/transition';
 
     let username = '';

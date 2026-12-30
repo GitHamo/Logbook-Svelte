@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { preloaderStore } from '$lib/stores/preloader.js';
-	import type { Book } from '$lib/types';
+	import { preloaderStore } from '#lib/stores/preloader.ts';
+	import type { Book } from '#lib/types.d.ts';
 	import { error } from '@sveltejs/kit';
 	import { onMount } from 'svelte';
 	import BookForm from './BookForm.svelte';

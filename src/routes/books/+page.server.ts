@@ -1,4 +1,4 @@
-import { createBook, deleteBook, updateBook } from '$lib/api/books';
+import { createBook, deleteBook, updateBook } from '#lib/api/books.ts';
 import { fail } from '@sveltejs/kit';
 import type { Actions } from './$types';
 

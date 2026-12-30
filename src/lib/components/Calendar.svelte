@@ -1,5 +1,5 @@
 <script lang="ts">
-	import CalendarMonth from '$lib/components/Calendar/Month.svelte';
+	import CalendarMonth from '#lib/components/Calendar/Month.svelte';
 
 	let { calendar, mode = 'md' } = $props<{ calendar: Calendars.YearlyCalendar, mode: Calendars.Mode }>();
 

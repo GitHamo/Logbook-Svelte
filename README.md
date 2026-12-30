@@ -39,7 +39,7 @@ To run the production build locally in the Workers runtime:  `npm run preview`
 
 #### Environment variables
 
-Both are read at runtime through `$env/dynamic/public`, so they are Worker variables, not build-time values.
+Both are declared in `src/env.ts` and read at runtime through `$app/env/public`, so they are Worker variables, not build-time values.
 
 | Variable | Purpose |
 | --- | --- |

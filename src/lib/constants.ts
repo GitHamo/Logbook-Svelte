@@ -1,13 +1,13 @@
-import { env } from '$env/dynamic/public';
+import { PUBLIC_APP_RESOURCES_API_URL, PUBLIC_APP_URL } from '$app/env/public';
 
 export const APP_CONSTANTS = {
     API: {
         ALLOWED_ORIGINS: [
-            env.PUBLIC_APP_URL,
+            PUBLIC_APP_URL,
             'http://localhost:5173',
 
         ] as const,
-        BASE_URL: env.PUBLIC_APP_RESOURCES_API_URL || 'http://localhost:8000',
+        BASE_URL: PUBLIC_APP_RESOURCES_API_URL || 'http://localhost:8000',
     },
     ROUTES: {
         AFTER_LOGIN: '/',

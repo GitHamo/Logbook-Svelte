@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { preloaderStore } from '$lib/stores/preloader';
+    import { preloaderStore } from '#lib/stores/preloader.ts';
     import { onDestroy } from 'svelte';
 
 	let interval: ReturnType<typeof setInterval>;

@@ -1,4 +1,4 @@
-import { APP_CONSTANTS } from '$lib';
+import { APP_CONSTANTS } from '#lib';
 
 export class ApiClient {
     static async fetch(url: string, options: RequestInit = {}): Promise<Response> {

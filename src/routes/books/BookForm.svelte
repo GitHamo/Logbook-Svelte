@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { preloaderStore } from '$lib/stores/preloader';
-	import type { Book } from '$lib/types';
+	import { preloaderStore } from '#lib/stores/preloader.ts';
+	import type { Book } from '#lib/types.d.ts';
 
     const BOOK_TYPES = [
         { id: 10, name: "count" },

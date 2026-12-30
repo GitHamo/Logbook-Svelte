@@ -1,5 +1,5 @@
-import { getBookStats } from '$lib/api/stats';
-import { withApiAuth } from '$lib/server/api';
+import { getBookStats } from '#lib/api/stats.ts';
+import { withApiAuth } from '#lib/server/api.ts';
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 

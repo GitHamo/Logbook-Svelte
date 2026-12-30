@@ -1,4 +1,4 @@
-import { APP_CONSTANTS } from '$lib';
+import { APP_CONSTANTS } from '#lib';
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 

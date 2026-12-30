@@ -1,5 +1,5 @@
-import { APP_CONSTANTS } from "$lib";
-import type { Book } from "$lib/types";
+import { APP_CONSTANTS } from "#lib";
+import type { Book } from "#lib/types.d.ts";
 import { error, type Cookies } from "@sveltejs/kit";
 import type { Actions, PageServerLoad } from './$types';
 

@@ -1,6 +1,6 @@
-import { APP_CONSTANTS } from '$lib';
-import { redirect, type Handle } from '@sveltejs/kit';
-import { sequence } from '@sveltejs/kit/hooks';
+import { APP_CONSTANTS } from '#lib';
+import { redirect } from '@sveltejs/kit';
+import { sequence, type Handle } from '@sveltejs/kit/hooks';
 
 // Create a hook to handle authentication
 const authHook: Handle = async ({ event, resolve }) => {
