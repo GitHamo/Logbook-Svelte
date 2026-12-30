@@ -12,6 +12,8 @@ commands:
   install: npm ci
   test: npm run build     # what CI checks; `npm run check` still fails on main
   build: npm run build
+  audit: npm audit
+  # static: npm run check   # set this once it passes on main (#43); until then every implementer would trip over old errors
 
 # Labels this repository already uses. The label sync creates the others.
 labels:
@@ -19,6 +21,9 @@ labels:
   type_feature: enhancement
 
 docs: [README.md]
+
+auditor:
+  related_repos: [GitHamo/Logbook-Api]   # private: needs the secret ROUTINES_READ_TOKEN with read access to its contents
 
 cleaner:
   delete: false           # report only
