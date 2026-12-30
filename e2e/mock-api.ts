@@ -95,6 +95,13 @@ function saveEntry({ entries }: StoredBook, day: string, { value }: { value?: un
 	return noContent;
 }
 
+/** 2026-03-15 as 15 Mar 26. */
+function shortDate(date: string): string {
+	const [day, month, year] = new Date(date).toUTCString().slice(5, 16).split(' ');
+
+	return `${day} ${month} ${year.slice(2)}`;
+}
+
 // The statistics are simpler than those of the API: only days that have an entry are listed, and
 // there are no streaks.
 function statistics({ entries }: StoredBook, path: string): Answer {
@@ -114,7 +121,7 @@ function statistics({ entries }: StoredBook, path: string): Answer {
 	if (path === 'stats') {
 		const extreme = (amount: number) => {
 			const found = days[amounts.indexOf(amount)];
-			return found ? { day: found.date, value: amount } : null;
+			return found ? { day: shortDate(found.date), value: amount } : null;
 		};
 
 		return ok({
