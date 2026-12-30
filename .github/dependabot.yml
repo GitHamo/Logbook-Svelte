@@ -1,6 +1,6 @@
 # Friday-afternoon minor/patch dependency updates: one PR for all npm packages,
 # against main. Major versions are ignored and must be upgraded by hand. Once
-# its build passes, ci.yml merges it into main, which deploys.
+# its tests pass, ci.yml merges it into main, which deploys.
 version: 2
 
 updates:
