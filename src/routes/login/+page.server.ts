@@ -1,6 +1,6 @@
-import { dev } from '$app/environment';
-import { APP_CONSTANTS } from '$lib';
-import { login } from '$lib/api/auth';
+import { dev } from '$app/env';
+import { APP_CONSTANTS } from '#lib';
+import { login } from '#lib/api/auth.ts';
 import { fail } from '@sveltejs/kit';
 
 export const actions = {

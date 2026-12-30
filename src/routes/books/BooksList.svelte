@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { Book } from '$lib/types';
+    import type { Book } from '#lib/types.d.ts';
 
     const typeTitles: Record<number, string> = {
         10: "count",

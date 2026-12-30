@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { LogType } from "$lib/types";
+	import type { LogType } from "#lib/types.d.ts";
 	import LoggerDay from "./LoggerDay.svelte";
 	import LoggerCount from "./LoggerValueCount.svelte";
 	import LoggerMoney from "./LoggerValueMoney.svelte";

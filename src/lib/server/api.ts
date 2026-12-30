@@ -1,4 +1,4 @@
-import { APP_CONSTANTS } from '$lib';
+import { APP_CONSTANTS } from '#lib';
 import { error, type RequestEvent } from '@sveltejs/kit';
 
 export function checkAuth(request: Request, locals: App.Locals) {

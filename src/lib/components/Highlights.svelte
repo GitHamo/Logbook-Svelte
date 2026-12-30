@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { BookHighlights } from '$lib/api/stats';
+	import type { BookHighlights } from '#lib/api/stats.ts';
 
 	let { highlights }: { highlights: BookHighlights } = $props();
 </script>

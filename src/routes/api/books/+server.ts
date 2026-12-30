@@ -1,5 +1,5 @@
-import { createBook, deleteBook, getBooks, updateBook } from '$lib/api/books';
-import { withApiAuth } from '$lib/server/api';
+import { createBook, deleteBook, getBooks, updateBook } from '#lib/api/books.ts';
+import { withApiAuth } from '#lib/server/api.ts';
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tooltip } from "$lib/actions/tooltip";
+	import { tooltip } from "#lib/actions/tooltip.ts";
 
 	let { day = [], mode } = $props<{ day: Calendars.Day, mode: Calendars.Mode }>();
 

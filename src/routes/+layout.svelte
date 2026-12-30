@@ -1,9 +1,9 @@
 <script lang="ts">
-    import { browser } from '$app/environment';
+    import { browser } from '$app/env';
     import { goto } from '$app/navigation';
     import { page } from '$app/state';
-    import Preloader from '$lib/components/Preloader.svelte';
-    import { authStore } from '$lib/stores/auth';
+    import Preloader from '#lib/components/Preloader.svelte';
+    import { authStore } from '#lib/stores/auth.ts';
     import "../app.css";
 
     // Use $effect for side effects

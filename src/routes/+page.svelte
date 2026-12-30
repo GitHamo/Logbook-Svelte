@@ -1,13 +1,13 @@
 <script lang="ts">
-	import ActivityCalendar from '$lib/components/ActivityCalendar.svelte';
-	import Averages from '$lib/components/Averages.svelte';
-	import BooksDropdown from '$lib/components/BooksDropdown.svelte';
-	import Calendar from '$lib/components/Calendar.svelte';
-	import Highlights from '$lib/components/Highlights.svelte';
-	import LogbookLogger from '$lib/components/Logger.svelte';
-	import { preloaderStore } from '$lib/stores/preloader.js';
-	import type { BookHighlights } from '$lib/api/stats';
-	import type { Book } from '$lib/types';
+	import ActivityCalendar from '#lib/components/ActivityCalendar.svelte';
+	import Averages from '#lib/components/Averages.svelte';
+	import BooksDropdown from '#lib/components/BooksDropdown.svelte';
+	import Calendar from '#lib/components/Calendar.svelte';
+	import Highlights from '#lib/components/Highlights.svelte';
+	import LogbookLogger from '#lib/components/Logger.svelte';
+	import { preloaderStore } from '#lib/stores/preloader.ts';
+	import type { BookHighlights } from '#lib/api/stats.ts';
+	import type { Book } from '#lib/types.d.ts';
 	import moment, { type Moment } from 'moment';
 	import { onMount } from 'svelte';
 	import { writable } from 'svelte/store';

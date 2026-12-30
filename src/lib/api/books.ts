@@ -1,4 +1,4 @@
-import type { Book } from '$lib/types';
+import type { Book } from '#lib/types.d.ts';
 import { ApiClient } from './client';
 
 export interface LogbookResponse {

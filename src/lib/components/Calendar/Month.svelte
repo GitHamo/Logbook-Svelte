@@ -1,5 +1,5 @@
 <script lang="ts">
-	import CalendarDay from '$lib/components/Calendar/Day.svelte';
+	import CalendarDay from '#lib/components/Calendar/Day.svelte';
 
 	const fullWeekDays: string[] = [
 		'Montag',

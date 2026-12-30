@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { Book } from '$lib/types';
+    import type { Book } from '#lib/types.d.ts';
 
     let { books, currentBookId, onSelect } = $props<{ books: Book[], currentBookId: string, onSelect: (book: Book) => void }>();
 

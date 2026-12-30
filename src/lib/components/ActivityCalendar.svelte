@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tooltip } from '$lib/actions/tooltip';
+	import { tooltip } from '#lib/actions/tooltip.ts';
 	import moment, { type Moment } from 'moment';
     let { today, activity, isLoading = false, onSelect } = $props<{
         today: Moment;

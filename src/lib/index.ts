@@ -1,4 +1,4 @@
-// place files you want to import through the `$lib` alias in this folder.
+// place files you want to import through the `#lib` alias in this folder.
 // Centralized exports from lib modules
 
 // Export authentication-related utilities
