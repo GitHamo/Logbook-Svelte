@@ -1,6 +1,6 @@
 import { getBookEntry, saveBookEntry } from '#lib/api/entries.ts';
 import { withApiAuth } from '#lib/server/api.ts';
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async (event) => {
@@ -10,7 +10,7 @@ export const GET: RequestHandler = async (event) => {
             const entryDay = event.params.day;
             const entryValue = await getBookEntry(bookId, entryDay, event.locals.authToken as string);
 
-            return json(entryValue);
+            return Response.json(entryValue);
         } catch (err) {
             throw error(500, 'Failed to load logbook day');
         }
@@ -30,7 +30,7 @@ export const POST: RequestHandler = async (event) => {
 
             await saveBookEntry(bookId, entryDay, entryValue, event.locals.authToken as string);
 
-            return json({ success: true });
+            return Response.json({ success: true });
         } catch (err) {
             throw error(500, 'Failed to save logbook entry');
         }

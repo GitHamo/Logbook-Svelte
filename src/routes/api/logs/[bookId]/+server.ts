@@ -1,6 +1,6 @@
 import { getBookStats } from '#lib/api/stats.ts';
 import { withApiAuth } from '#lib/server/api.ts';
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async (event) => {
@@ -9,7 +9,7 @@ export const GET: RequestHandler = async (event) => {
             const bookId = event.params.bookId;
             const bookStats = await getBookStats(bookId, event.locals.authToken as string);
 
-            return json(bookStats);
+            return Response.json(bookStats);
         } catch (err) {
             throw error(500, 'Failed to load logbook');
         }

@@ -1,6 +1,6 @@
 import { createBook, deleteBook, getBooks, updateBook } from '#lib/api/books.ts';
 import { withApiAuth } from '#lib/server/api.ts';
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async (event) => {
@@ -22,7 +22,7 @@ export const GET: RequestHandler = async (event) => {
                 lastPage = Math.ceil(fetched.total / fetched.per_page);
             } while (currentPage <= lastPage);
 
-            return json(books);
+            return Response.json(books);
         } catch (err) {
             console.log('error', err);
             throw error(500, 'Failed to load books');
@@ -57,7 +57,7 @@ export const DELETE: RequestHandler = async (event) => {
 
             await deleteBook(id, event.locals.authToken as string);
 
-            return json({ success: true });
+            return Response.json({ success: true });
         } catch (err) {
             throw error(500, 'Failed to delete book');
         }
