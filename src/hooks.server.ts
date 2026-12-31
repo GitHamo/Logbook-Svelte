@@ -8,6 +8,14 @@ const authHook: Handle = async ({ event, resolve }) => {
     const authToken = event.cookies.get(APP_CONSTANTS.COOKIES.AUTH.COOKIE_NAME);
 
     if(event.url.pathname !== '/login' && !authToken) {
+        // A script's request cannot follow a redirect to a page: answer 401 so the browser code can react
+        if (event.url.pathname.startsWith('/api/')) {
+            return new Response(JSON.stringify({ message: 'Unauthorized' }), {
+                status: 401,
+                headers: { 'Content-Type': 'application/json' }
+            });
+        }
+
         throw redirect(303, '/login');
     }
 

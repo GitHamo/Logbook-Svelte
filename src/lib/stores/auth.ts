@@ -2,6 +2,7 @@ import { browser } from '$app/env';
 import { writable } from 'svelte/store';
 
 const COOKIE_KEY_USER = 'current_user';
+const COOKIE_KEY_TOKEN = 'auth_token';
 
 interface User {
     id: number;
@@ -41,6 +42,7 @@ function createAuthStore() {
             if (browser) {
                 try {
                     localStorage.removeItem(COOKIE_KEY_USER);
+                    localStorage.removeItem(COOKIE_KEY_TOKEN);
                 } catch (error) {
                     console.error('Failed to remove user from localStorage', error);
                 }
