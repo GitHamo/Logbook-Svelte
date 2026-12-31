@@ -5,6 +5,7 @@
 	import Calendar from '#lib/components/Calendar.svelte';
 	import Highlights from '#lib/components/Highlights.svelte';
 	import LogbookLogger from '#lib/components/Logger.svelte';
+	import { appFetch } from '#lib/api/app-fetch.ts';
 	import { preloaderStore } from '#lib/stores/preloader.ts';
 	import type { BookHighlights } from '#lib/api/stats.ts';
 	import type { Book } from '#lib/types.d.ts';
@@ -131,7 +132,7 @@
 		if (!currentBookId) return;
 
 		try {
-			const response = await fetch(API_ENDPOINTS.logs(currentBookId));
+			const response = await appFetch(API_ENDPOINTS.logs(currentBookId));
 
 			if (!response.ok) throw new Error('Failed to load logbook data');
 
@@ -154,7 +155,7 @@
 
 		try {
 			preloaderStore.start();
-			const response = await fetch(API_ENDPOINTS.logEntry(currentBookId, day));
+			const response = await appFetch(API_ENDPOINTS.logEntry(currentBookId, day));
 			if (!response.ok) throw new Error('Failed to load logbook entry');
 
 			const entryValue = (await response.json()) as LogEntry;
@@ -178,7 +179,7 @@
 
 		try {
 			preloaderStore.start();
-			const response = await fetch(API_ENDPOINTS.logEntry(currentBookId, day), {
+			const response = await appFetch(API_ENDPOINTS.logEntry(currentBookId, day), {
 				method: 'POST',
 				headers: {
 					'Content-Type': 'application/json'

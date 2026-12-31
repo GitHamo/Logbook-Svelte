@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { appFetch } from '#lib/api/app-fetch.ts';
 	import { preloaderStore } from '#lib/stores/preloader.ts';
 	import type { Book } from '#lib/types.d.ts';
 	import { error } from '@sveltejs/kit';
@@ -40,7 +41,7 @@
         try {
 			preloaderStore.start();
 
-            const response = await fetch('/api/books');
+            const response = await appFetch('/api/books');
 
             if (!response.ok) throw new Error('Failed to fetch books');
 
@@ -58,7 +59,7 @@
     async function handleSave(book: Book) {
         preloaderStore.start();
 
-        const response = await fetch('/api/books', {
+        const response = await appFetch('/api/books', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -80,7 +81,7 @@
     async function handleDelete(book: Book) {
         preloaderStore.start();
 
-        const response = await fetch('/api/books', {
+        const response = await appFetch('/api/books', {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json'
