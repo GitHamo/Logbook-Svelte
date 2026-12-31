@@ -56,9 +56,12 @@ test('a save without a login leads to the login page and logs the user out', asy
 		localStorage.setItem('current_user', '{}');
 	});
 
-	await context.clearCookies({ name: 'auth_token' });
+	// Wait until loading has finished, so that +1 is the first request to get the 401
 	const plusOne = page.getByRole('button', { name: '+1' });
 	await expect(plusOne).toBeEnabled();
+	await page.waitForLoadState('networkidle');
+
+	await context.clearCookies({ name: 'auth_token' });
 	await plusOne.click();
 
 	await expect(page).toHaveURL('/login');
